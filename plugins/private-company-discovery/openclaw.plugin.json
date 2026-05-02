@@ -1,0 +1,7 @@
+{
+  "id": "private-company-discovery",
+  "name": "Private Company & Pipeline Discovery",
+  "description": "Surfaces stealth and emerging private biotechs via NIH RePORTER (SBIR/STTR), CIRM, university tech transfer, and conference exhibitor lists. Public-data only.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

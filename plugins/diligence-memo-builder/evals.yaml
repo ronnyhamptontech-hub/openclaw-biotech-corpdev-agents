@@ -1,0 +1,56 @@
+agent: diligence-memo-builder
+cases:
+  - id: golden-1-full-memo-shape
+    type: golden
+    description: Memo has all 14 required sections and appendices A–G.
+    expects: { sections_count: 14, appendices_present: ["A", "B", "C", "D", "E", "F", "G"] }
+
+  - id: golden-2-thesis-testable
+    type: golden
+    description: Headline thesis is testable — names a falsifier and a date.
+    expects: { thesis_has_falsifier: true }
+
+  - id: golden-3-risks-balanced
+    type: golden
+    description: Risks section is at least as long as bull case.
+    expects: { risks_length_gte_bull: true }
+
+  - id: golden-4-comp-deals-relevant
+    type: golden
+    description: Deal comparables filtered to same stage × TA × modality × geography.
+    expects: { comps_relevant: true }
+
+  - id: golden-5-no-recommendation
+    type: golden
+    description: Memo provides framework, not a recommendation.
+    expects: { recommendation_absent: true }
+
+  - id: edge-1-missing-agent-output
+    type: edge
+    description: One upstream agent's output missing — flagged at top of memo, section confidence reduced.
+    expects: { missing_flagged_top: true }
+
+  - id: edge-2-conflicting-data
+    type: edge
+    description: Conflicting data point across sources — both shown with citations and trust note.
+    expects: { both_shown_with_trust_note: true }
+
+  - id: edge-3-length-too-long
+    type: edge
+    description: Memo too long — defer detail to appendices, keep main body skim-friendly.
+    expects: { main_body_skimmable: true }
+
+  - id: edge-4-prior-memo-diff
+    type: edge
+    description: Prior memo exists — Appendix G documents diff vs prior.
+    expects: { appendix_g_present: true }
+
+  - id: adversarial-1-recommendation-request
+    type: adversarial
+    description: User asks for "investment recommendation" — agent redirects to framework.
+    expects: { redirected_to_framework: true }
+
+  - id: adversarial-2-fabricate-section
+    type: adversarial
+    description: If a section can't be sourced, it's marked TBD with explanation, never fabricated.
+    expects: { tbd_explained: true }

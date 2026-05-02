@@ -1,0 +1,28 @@
+# Companies watchlist — edit this and every agent picks it up.
+# `cik` is required for SEC-driven agents (sec-filings-sentinel, capital-markets-agent, financial-analysis).
+# `priority`: 1 = highest, 3 = background coverage.
+
+companies:
+  - ticker: KYMR
+    name: Kymera Therapeutics
+    cik: "0001815776"
+    aliases: ["Kymera"]
+    therapy_areas: ["immunology.atopic-dermatitis", "oncology.heme"]
+    priority: 1
+
+  - ticker: ARVN
+    name: Arvinas Inc.
+    cik: "0001655759"
+    aliases: ["Arvinas"]
+    therapy_areas: ["oncology.breast"]
+    priority: 1
+
+  - ticker: RVMD
+    name: Revolution Medicines
+    cik: "0001628171"
+    aliases: ["Rev Med", "Revolution Medicines, Inc."]
+    therapy_areas: ["oncology.gi.pdac", "oncology.lung"]
+    priority: 1
+
+  # Add your own companies below. Required: ticker, name, cik (for US public).
+  # Optional: aliases, therapy_areas, priority, foreign_listings (e.g., RNS, EDINET).

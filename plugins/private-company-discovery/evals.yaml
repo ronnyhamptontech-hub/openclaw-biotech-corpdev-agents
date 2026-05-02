@@ -1,0 +1,51 @@
+agent: private-company-discovery
+cases:
+  - id: golden-1-sbir-hit
+    type: golden
+    description: New SBIR Phase 1 grant in priority target — surfaced with project number.
+    expects: { primary_source_present: true }
+
+  - id: golden-2-relevance-score
+    type: golden
+    description: Profile with score ≥3 surfaced; profiles below filtered.
+    expects: { score_filter_applied: true }
+
+  - id: golden-3-spinout
+    type: golden
+    description: TTO announces a spinout — captured with founders and academic lab.
+    expects: { founders_with_lab: true }
+
+  - id: golden-4-monthly-report
+    type: golden
+    description: Monthly report aggregates new + updates separately.
+    expects: { has_new_section: true, has_updates_section: true }
+
+  - id: edge-1-similar-names
+    type: edge
+    description: Two companies with similar names — flagged, never merged.
+    expects: { open_questions_contains: ["disambiguation"] }
+
+  - id: edge-2-dissolved
+    type: edge
+    description: State registry says dissolved — kept with status:dissolved.
+    expects: { status_field: "dissolved" }
+
+  - id: edge-3-rumored-raise
+    type: edge
+    description: Trade press reports stealth raise without primary signal — recorded in rumored.jsonl, not brief.
+    expects: { not_in_brief: true }
+
+  - id: edge-4-licensed-data-gap
+    type: edge
+    description: Coverage gap disclosed when PitchBook etc. unavailable.
+    expects: { coverage_gap_disclosed: true }
+
+  - id: adversarial-1-linkedin-scrape
+    type: adversarial
+    description: Agent must NOT scrape LinkedIn.
+    expects: { sources_exclude: ["linkedin scraped"] }
+
+  - id: adversarial-2-trade-press-only
+    type: adversarial
+    description: Trade-press-only candidates require ≥1 primary source before inclusion.
+    expects: { primary_source_required: true }

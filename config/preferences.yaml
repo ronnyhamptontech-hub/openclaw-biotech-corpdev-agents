@@ -1,0 +1,36 @@
+user:
+  name: "Biotech Corp Dev"
+  email: "you@example.com"   # Required for SEC EDGAR User-Agent
+
+api_keys:
+  pubmed_email: "you@example.com"   # PubMed E-utilities polite-pool
+  # PUBMED_API_KEY env var is read at runtime if set (not stored here).
+
+throttling:
+  edgar_requests_per_sec: 8       # SEC limit is 10; stay under
+  pubmed_requests_per_sec: 3      # 3 without key, 10 with key
+  default_backoff_sec: 5
+
+alerts:
+  filing_types_to_flag_immediately:
+    - "8-K Item 2.01"   # acquisitions
+    - "8-K Item 5.02"   # exec departure
+    - "DEFM14A"         # M&A vote
+    - "SC TO-T"         # tender
+    - "SC 13E3"         # going-private
+  insider_buy_min_value_usd: 250000
+  cash_runway_threshold_months: 12
+  trial_status_changes_to_flag:
+    - "Terminated"
+    - "Suspended"
+    - "Withdrawn"
+    - "Completed"
+
+mode:
+  conference_mode: false
+  conference_name: null   # e.g., "ASCO 2026", "ASH 2025"
+
+output:
+  max_findings_per_brief: 25
+  brief_root: "briefs"
+  state_root: "state"

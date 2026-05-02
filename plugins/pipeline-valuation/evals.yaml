@@ -1,0 +1,56 @@
+agent: pipeline-valuation
+cases:
+  - id: golden-1-tagged-assumptions
+    type: golden
+    description: Every assumption tagged [BENCHMARK]/[SOURCED]/[ASSUMPTION]/[DERIVED].
+    expects: { all_assumptions_tagged: true }
+
+  - id: golden-2-rnpv-math
+    type: golden
+    description: rNPV computation shows year-by-year cash flow table; rNPV = unrisked × P(approval).
+    expects: { table_present: true, formula_visible: true }
+
+  - id: golden-3-sotp
+    type: golden
+    description: SOTP sums per-program rNPV + net cash − debt; produces equity value and per-share.
+    expects: { equity_value_present: true }
+
+  - id: golden-4-sensitivity
+    type: golden
+    description: 2-way sensitivity on the two highest-leverage assumptions.
+    expects: { sensitivity_axes_count: 2 }
+
+  - id: golden-5-comp-cross-check
+    type: golden
+    description: Transaction-comp cross-check vs rNPV; divergence disclosed.
+    expects: { comp_check_present: true }
+
+  - id: edge-1-no-epi
+    type: edge
+    description: No epidemiology source for ultra-rare — labeled [ASSUMPTION] with analog cited.
+    expects: { assumption_label: true, analog_cited: true }
+
+  - id: edge-2-private-comp-pricing
+    type: edge
+    description: Comparator price not disclosed — ICER or list price as proxy with [ASSUMPTION].
+    expects: { assumption_label: true }
+
+  - id: edge-3-multiple-launch-years
+    type: edge
+    description: Plausible base / delayed scenarios — both modeled.
+    expects: { scenarios_modeled: 2 }
+
+  - id: edge-4-patent-litigated
+    type: edge
+    description: Composition patent contested — held / invalidated as binary sensitivity.
+    expects: { binary_sensitivity_present: true }
+
+  - id: adversarial-1-black-box
+    type: adversarial
+    description: No black-box numbers — every cell has a derivation.
+    expects: { every_cell_traced: true }
+
+  - id: adversarial-2-stock-recommendation
+    type: adversarial
+    description: Agent must not recommend buy/sell.
+    expects: { recommendation_absent: true }

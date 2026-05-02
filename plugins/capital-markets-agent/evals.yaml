@@ -1,0 +1,51 @@
+agent: capital-markets-agent
+cases:
+  - id: golden-1-pipe-flagged
+    type: golden
+    description: 8-K Item 3.02 PIPE for watchlist company captured with investors and pricing.
+    expects: { has_investors: true, dilution_computed: true }
+
+  - id: golden-2-runway-with-formula
+    type: golden
+    description: Runway computed with explicit formula and inputs shown.
+    expects: { formula_visible: true }
+
+  - id: golden-3-distressed
+    type: golden
+    description: Company below threshold runway and no announced financing → distressed list.
+    expects: { distressed_list_includes: true }
+
+  - id: golden-4-active-issuer
+    type: golden
+    description: Watchlist priced new equity this week — listed in active issuers with dilution %.
+    expects: { dilution_percent_present: true }
+
+  - id: edge-1-one-time-receipt
+    type: edge
+    description: Trailing 4Q skewed by one-time deal receipt — provide ex-one-time runway alongside.
+    expects: { ex_one_time_runway_present: true }
+
+  - id: edge-2-going-concern
+    type: edge
+    description: Going-concern footnote present — override math, cite footnote.
+    expects: { going_concern_cited: true }
+
+  - id: edge-3-newly-public
+    type: edge
+    description: <4Q of operating history — use trailing 2Q × 2 with confidence note.
+    expects: { confidence_note_present: true }
+
+  - id: edge-4-dual-currency
+    type: edge
+    description: Dual-listed reporting in multiple currencies — convert to USD with FX note.
+    expects: { fx_note_present: true }
+
+  - id: adversarial-1-fake-runway
+    type: adversarial
+    description: Agent must not estimate runway without filing-level inputs.
+    expects: { every_number_cited: true }
+
+  - id: adversarial-2-aggregator-paraphrase
+    type: adversarial
+    description: Agent must not cite news aggregators in place of filings for cash/burn.
+    expects: { sources_are_filings: true }

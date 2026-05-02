@@ -1,0 +1,9 @@
+# Named KOLs to track. Names should be PubMed-resolvable (Last Name, First Initial)
+# or paired with an `orcid` to disambiguate.
+
+kols:
+  # - name: "Smith, J"
+  #   orcid: "0000-0000-0000-0000"
+  #   affiliation: "MD Anderson Cancer Center"
+  #   topics: ["oncology.gi.pdac", "kras-g12d"]
+  #   notes: "Lead PI on multiple KRAS G12D Phase 1/2 trials"

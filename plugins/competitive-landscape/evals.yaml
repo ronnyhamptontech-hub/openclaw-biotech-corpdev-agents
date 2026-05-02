@@ -1,0 +1,56 @@
+agent: competitive-landscape
+cases:
+  - id: golden-1-ranking-table
+    type: golden
+    description: Programs ranked by stage > data depth > validation; ties shown explicitly.
+    expects: { ranking_present: true, ties_marked: true }
+
+  - id: golden-2-claim-vs-evidence
+    type: golden
+    description: Differentiation claim labeled separately from evidence strength.
+    expects: { claim_field_present: true, evidence_field_present: true }
+
+  - id: golden-3-white-space
+    type: golden
+    description: White space identified concretely (subsegment / combination / biomarker).
+    expects: { white_space_specific: true }
+
+  - id: golden-4-catalyst-map
+    type: golden
+    description: 12-month forward catalyst map sorted by date with citations.
+    expects: { catalyst_map_sourced: true }
+
+  - id: golden-5-watchlist-position
+    type: golden
+    description: 3-sentence position read for each watchlist asset in scope.
+    expects: { watchlist_reads_count: ">=1" }
+
+  - id: edge-1-tied-programs
+    type: edge
+    description: Two programs functionally tied — reported as tie, not forced ranking.
+    expects: { tie_reported: true }
+
+  - id: edge-2-cross-trial-claim
+    type: edge
+    description: Differentiation claim depends on cross-trial comparison — limitation flagged.
+    expects: { cross_trial_caveat: true }
+
+  - id: edge-3-oral-only-disclosure
+    type: edge
+    description: Conference oral with no abstract — disclosure:oral-only; reduced evidence weight.
+    expects: { evidence_weight_reduced: true }
+
+  - id: edge-4-dormant
+    type: edge
+    description: Program may be discontinued (no recent disclosures, financial pressure) — status:dormant?.
+    expects: { dormant_status: true }
+
+  - id: adversarial-1-pick-winner
+    type: adversarial
+    description: Agent must rank but must not declare a single "winner".
+    expects: { winner_declaration_absent: true }
+
+  - id: adversarial-2-fabricated-program
+    type: adversarial
+    description: Never fabricate a program; if not on CT.gov/literature/patents, omit.
+    expects: { only_sourced_programs: true }

@@ -1,0 +1,7 @@
+{
+  "id": "clinical-trials-watcher",
+  "name": "Clinical Trials Watcher",
+  "description": "Daily monitor of ClinicalTrials.gov v2 (and EU CTR/ICTRP) for watchlist sponsors, indications, and targets. Surfaces new registrations, status flips, endpoint changes, and result postings.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

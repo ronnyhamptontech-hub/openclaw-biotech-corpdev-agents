@@ -1,0 +1,28 @@
+# Molecular targets watchlist. Used to construct cross-company queries on patents,
+# trials, and literature. `aliases` should include generic and trade names of any
+# clinical-stage agents against the target.
+
+targets:
+  - id: kras-g12d
+    name: "KRAS G12D"
+    aliases: ["KRAS G12D", "K-Ras G12D"]
+    modality_focus: ["small molecule", "PROTAC"]
+    priority: 1
+
+  - id: irak4
+    name: "IRAK4"
+    aliases: ["IRAK4", "interleukin-1 receptor-associated kinase 4"]
+    modality_focus: ["degrader", "PROTAC", "small molecule"]
+    priority: 1
+
+  - id: glp1-gip
+    name: "GLP-1 / GIP"
+    aliases: ["GLP-1", "GIP", "tirzepatide", "retatrutide"]
+    modality_focus: ["peptide", "small molecule", "oral"]
+    priority: 2
+
+  - id: er-protac
+    name: "ER PROTAC / SERD"
+    aliases: ["estrogen receptor degrader", "vepdegestrant", "elacestrant"]
+    modality_focus: ["PROTAC", "SERD"]
+    priority: 1

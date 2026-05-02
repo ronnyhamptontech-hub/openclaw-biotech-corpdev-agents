@@ -1,0 +1,22 @@
+{
+  "name": "biotech-corpdev-agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "plugins/*"
+  ],
+  "scripts": {
+    "test:structure": "node scripts/smoke-test.mjs",
+    "test:manifests": "node scripts/validate-manifests.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.32.0",
+    "yaml": "^2.4.0"
+  }
+}

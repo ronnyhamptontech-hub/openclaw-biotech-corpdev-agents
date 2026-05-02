@@ -1,0 +1,7 @@
+{
+  "id": "kol-network",
+  "name": "KOL & Scientific Network",
+  "description": "Identifies and ranks KOLs from publication, trial-PI, and conference patterns. Cross-references CMS Open Payments and ORCID. Public-data only.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "daily-brief-orchestrator",
+  "name": "Daily Brief Orchestrator",
+  "description": "Synthesizes monitoring agents' outputs into one prioritized morning brief. Deduplicates, severity-ranks, and writes briefs/{date}/daily-brief.md.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

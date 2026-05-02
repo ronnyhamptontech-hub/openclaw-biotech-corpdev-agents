@@ -1,0 +1,7 @@
+{
+  "id": "diligence-memo-builder",
+  "name": "Diligence Memo Builder",
+  "description": "On-demand CIM-style diligence memo for a watchlist company. Marshals analytical-agent outputs into a structured memo; the user supplies the recommendation.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

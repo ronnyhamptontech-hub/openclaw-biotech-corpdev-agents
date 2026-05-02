@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+package-lock.json
+
+# build artifacts
+dist/
+*.tsbuildinfo
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# runtime state — per-agent caches and dedupe lists
+state/*/cache/
+state/*/seen.jsonl
+state/*/last_run.json
+
+# dated brief outputs are runtime, not source
+briefs/2*/
+briefs/1*/
+
+# secrets
+.env
+.env.local
+.env.*.local

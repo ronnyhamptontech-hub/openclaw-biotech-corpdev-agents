@@ -1,0 +1,7 @@
+{
+  "id": "financial-analysis",
+  "name": "Financial Analysis",
+  "description": "On-demand tearsheet builder for any watchlist company from SEC XBRL: capitalization, balance sheet, runway, R&D pattern, accounting tells, peer comparison.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

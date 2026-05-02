@@ -1,0 +1,29 @@
+# Therapy areas watchlist. `mesh_terms` are used to construct PubMed and CT.gov queries.
+
+priority_areas:
+  - id: oncology.gi.pdac
+    name: Pancreatic ductal adenocarcinoma
+    mesh_terms:
+      - "Pancreatic Neoplasms"
+      - "Carcinoma, Pancreatic Ductal"
+    priority: 1
+
+  - id: oncology.breast
+    name: Breast cancer
+    mesh_terms:
+      - "Breast Neoplasms"
+      - "Triple Negative Breast Neoplasms"
+    priority: 1
+
+  - id: immunology.atopic-dermatitis
+    name: Atopic dermatitis
+    mesh_terms:
+      - "Dermatitis, Atopic"
+    priority: 2
+
+  - id: metabolism.obesity
+    name: Obesity
+    mesh_terms:
+      - "Obesity"
+      - "Weight Loss"
+    priority: 2

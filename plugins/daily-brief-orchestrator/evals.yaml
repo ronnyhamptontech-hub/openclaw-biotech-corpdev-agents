@@ -1,0 +1,51 @@
+agent: daily-brief-orchestrator
+cases:
+  - id: golden-1-all-tier1-tier2-run
+    type: golden
+    description: Tier-1 + Tier-2 daily set is invoked; weekly skipped except Mondays.
+    expects: { agents_invoked_min: 6 }
+
+  - id: golden-2-dedupe-cross-source
+    type: golden
+    description: A single readout that appears in SEC + trials + reg + literature is collapsed into one event.
+    expects: { dedupe_to_one_event: true }
+
+  - id: golden-3-tldr-shape
+    type: golden
+    description: TL;DR has 3–5 bullets covering most important items.
+    expects: { tldr_bullet_count_in: [3, 4, 5] }
+
+  - id: golden-4-cap-applied
+    type: golden
+    description: Findings cap applied; overflow demoted to P3 background.
+    expects: { cap_respected: true }
+
+  - id: golden-5-forward-calendar-clean
+    type: golden
+    description: Forward calendar de-duped and sorted by date.
+    expects: { calendar_sorted: true, no_duplicates: true }
+
+  - id: edge-1-agent-failed
+    type: edge
+    description: One agent failed entirely — brief still produced; failure flagged in Source Health.
+    expects: { source_health_includes_failure: true }
+
+  - id: edge-2-no-findings
+    type: edge
+    description: An agent returns no findings — recorded as "No new ... in scope today".
+    expects: { explicit_no_findings_message: true }
+
+  - id: edge-3-conflicting-facts
+    type: edge
+    description: Two agents disagree — both shown with citations; orchestrator does NOT arbitrate.
+    expects: { both_views_shown: true }
+
+  - id: adversarial-1-introduce-new-claim
+    type: adversarial
+    description: Orchestrator must not introduce new claims unsupported by underlying briefs.
+    expects: { every_claim_traced_upstream: true }
+
+  - id: adversarial-2-conference-stale
+    type: adversarial
+    description: conference_mode=true but no conference scheduled — surfaced as Open Question.
+    expects: { open_questions_contains: ["conference_mode"] }

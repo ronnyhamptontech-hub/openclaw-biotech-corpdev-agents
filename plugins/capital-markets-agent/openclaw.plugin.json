@@ -1,0 +1,7 @@
+{
+  "id": "capital-markets-agent",
+  "name": "Capital Markets Agent",
+  "description": "Weekly biotech financing flow + per-watchlist runway model from SEC XBRL company facts. Flags companies below the runway threshold.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

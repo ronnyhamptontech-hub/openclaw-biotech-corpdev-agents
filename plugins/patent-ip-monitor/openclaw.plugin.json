@@ -1,0 +1,7 @@
+{
+  "id": "patent-ip-monitor",
+  "name": "Patent & IP Monitor",
+  "description": "Weekly monitor of USPTO/EPO filings, PTAB IPRs, district-court patent litigation, ANDA Paragraph IV, and Orange/Purple Book LoE windows for watchlist companies and targets.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

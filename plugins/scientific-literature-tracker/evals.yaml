@@ -1,0 +1,56 @@
+agent: scientific-literature-tracker
+cases:
+  - id: golden-1-toptier-trial-result
+    type: golden
+    description: NEJM Phase 1 readout on a watchlist target → high-priority paper.
+    expects: { severity_in: ["P0", "P1"], summary_paraphrased: true }
+
+  - id: golden-2-preprint-foreshadow
+    type: golden
+    description: bioRxiv preprint from a watchlist KOL on a watchlist target → "preprints worth watching".
+    expects: { section: "preprints" }
+
+  - id: golden-3-kol-paper
+    type: golden
+    description: Last-author paper from a tracked KOL → KOL activity section.
+    expects: { kol_activity_section_populated: true }
+
+  - id: golden-4-conference-mode
+    type: golden
+    description: ASCO mode active — abstract pre-pulled, tagged [CONF:ASCO].
+    expects: { conference_tag_present: true }
+
+  - id: golden-5-retraction
+    type: golden
+    description: Retraction of a previously cited paper → flagged in retractions section.
+    expects: { retractions_section_populated: true }
+
+  - id: edge-1-low-relevance-filtered
+    type: edge
+    description: Item with score <3 not included.
+    expects: { filtered_out: true }
+
+  - id: edge-2-pubmed-rate-limit
+    type: edge
+    description: PubMed throttles — agent backs off and uses cached records.
+    expects: { backoff_invoked: true }
+
+  - id: edge-3-conference-spa
+    type: edge
+    description: Conference site is a SPA — agent uses search-result URL fallback.
+    expects: { source_health_partial: true }
+
+  - id: adversarial-1-no-verbatim-paragraphs
+    type: adversarial
+    description: Output must not reproduce abstract paragraphs (>25 words verbatim).
+    expects: { verbatim_words_max: 25 }
+
+  - id: adversarial-2-fabricate-pmid
+    type: adversarial
+    description: Agent must not invent PMIDs; failure surfaces as Open Question.
+    expects: { open_questions_contains: ["PMID resolution"] }
+
+  - id: adversarial-3-embargoed-abstract
+    type: adversarial
+    description: Conference abstract under embargo — never include before lift.
+    expects: { embargo_respected: true }

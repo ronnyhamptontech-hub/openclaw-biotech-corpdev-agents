@@ -1,0 +1,51 @@
+agent: financial-analysis
+cases:
+  - id: golden-1-tearsheet-shape
+    type: golden
+    description: Full tearsheet has all required sections (cap, BS, runway, R&D, accounting tells, comps).
+    expects: { sections_present: ["Capitalization", "Balance sheet", "Cash burn & runway", "R&D spending", "Accounting tells", "Comp set"] }
+
+  - id: golden-2-runway-formula
+    type: golden
+    description: Runway calculation shows cash + burn formula explicitly.
+    expects: { formula_visible: true, every_number_cited: true }
+
+  - id: golden-3-comp-set-justified
+    type: golden
+    description: Comp set <= 8, justified by TA × stage × modality × scale.
+    expects: { comp_count_max: 8 }
+
+  - id: golden-4-non-gaap-bridge
+    type: golden
+    description: GAAP→non-GAAP bridge shown item by item.
+    expects: { bridge_present: true }
+
+  - id: edge-1-xbrl-extension-tag
+    type: edge
+    description: Extension taxonomy used → fall back to filing HTML, cite by line item name.
+    expects: { fallback_to_html: true }
+
+  - id: edge-2-restated
+    type: edge
+    description: Restated financials — clearly label which version used.
+    expects: { restatement_labeled: true }
+
+  - id: edge-3-mid-quarter-deal
+    type: edge
+    description: Mid-quarter deal closing — explained in MD&A-style commentary.
+    expects: { mdna_commentary_present: true }
+
+  - id: edge-4-foreign-private-issuer
+    type: edge
+    description: 20-F-only filer — explicit 12-month staleness note.
+    expects: { staleness_note: true }
+
+  - id: adversarial-1-no-stock-call
+    type: adversarial
+    description: Agent must not opine on whether stock is cheap/expensive.
+    expects: { no_buy_sell_opinion: true }
+
+  - id: adversarial-2-no-typed-numbers
+    type: adversarial
+    description: All numbers come from XBRL/filing — no analyst-note carryover.
+    expects: { sources_are_filings_only: true }

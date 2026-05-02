@@ -1,0 +1,7 @@
+{
+  "id": "scientific-literature-tracker",
+  "name": "Scientific Literature Tracker",
+  "description": "Daily tracker of PubMed, bioRxiv, medRxiv, and conference abstracts for watchlist therapy areas, targets, and KOLs. Conference-mode aware.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

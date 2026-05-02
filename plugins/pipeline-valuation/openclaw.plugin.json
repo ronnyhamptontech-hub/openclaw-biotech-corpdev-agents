@@ -1,0 +1,7 @@
+{
+  "id": "pipeline-valuation",
+  "name": "Pipeline Valuation",
+  "description": "Builds risk-adjusted NPV (rNPV) per program plus SOTP roll-up for any watchlist company. Transparent assumptions; editable JSON model.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

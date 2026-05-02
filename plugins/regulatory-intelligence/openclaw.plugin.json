@@ -1,0 +1,7 @@
+{
+  "id": "regulatory-intelligence",
+  "name": "Regulatory Intelligence",
+  "description": "Daily monitor of FDA/EMA/PMDA/MHRA actions for watchlist companies. Tracks approvals, CRLs (when public), AdComm calendars, designations, warning letters, and guidance documents.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "competitive-landscape",
+  "name": "Competitive Landscape",
+  "description": "On-demand competitive matrix for any target/MoA/indication: ranks programs, identifies white space, builds 12-month catalyst maps. Aggregates upstream agent outputs.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "bd-licensing-tracker",
+  "name": "BD / Licensing Deal Tracker",
+  "description": "Weekly tracker of biotech BD/licensing deals via SEC 8-K Item 1.01. Captures upfront, milestones, royalties, scope; builds comp tables on demand.",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false }
+}

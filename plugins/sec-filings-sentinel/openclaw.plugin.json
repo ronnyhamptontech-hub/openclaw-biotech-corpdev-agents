@@ -1,0 +1,16 @@
+{
+  "id": "sec-filings-sentinel",
+  "name": "SEC Filings Sentinel",
+  "description": "Daily SEC EDGAR (and SEDAR+/RNS/EDINET) monitor for watchlist biotech companies. Pulls new filings, diffs against prior versions, severity-tags, and writes a dated brief.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "model": { "type": "string", "default": "claude-sonnet-4-6" },
+      "promptPath": { "type": "string", "default": "./prompt.md" }
+    }
+  }
+}
